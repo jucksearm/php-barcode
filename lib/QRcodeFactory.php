@@ -309,16 +309,16 @@ class QRcodeFactory
 		$blank = imagecreate($this->size, $this->size);
 		imagecolorallocate($blank, 255, 255, 255);
 		imagecopyresampled($frame, $blank, 0, 0, 0, 0, imagesx($blank), imagesy($blank), imagesx($blank), imagesy($blank));
-		imagedestroy($blank);
+		unset($blank);
 		imagecopyresampled($frame, $png, $scale->posX, $scale->posY, 0, 0, imagesx($png), imagesy($png), imagesx($png), imagesy($png));
-		imagedestroy($png);
+		unset($png);
 
 		if ($this->emblem != null) {
 			$emblem = $this->emblem;
 			$emblemData = file_get_contents($emblem->image);
 			$emblemImage = imagecreatefromstring($emblemData);
 			imagecopyresampled($frame, $emblemImage, ((imagesx($frame) - $emblem->area) / 2), ((imagesy($frame) - $emblem->area) / 2), 0, 0, $emblem->area, $emblem->area, imagesx($emblemImage), imagesy($emblemImage));
-			imagedestroy($emblemImage);
+			unset($emblemImage);
 		}
 
 		if ($this->file === null) {
@@ -343,7 +343,7 @@ class QRcodeFactory
 			$qrcodeData = file_get_contents($savePath);
 		}
 
-		imagedestroy($frame);
+		unset($frame);
 		
 		return $qrcodeData;
 	}

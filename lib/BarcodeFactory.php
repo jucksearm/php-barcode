@@ -122,7 +122,7 @@ class BarcodeFactory
 
 	public function setRotate($value)
 	{
-		$value = abs($value);
+		$value = $value === null ? 0 : abs($value);
 		if ($value != 0 && $value%90 != 0) return $this;
 
 		$this->setAttribute('rotate', $value);
@@ -247,11 +247,7 @@ class BarcodeFactory
 				if ($v['t']) {
 					$y = round(($v['p'] * $h / $bcd['maxh']), 3);
 					// draw a vertical bar
-					if ($imagick) {
-						$bar->rectangle($x, $y, ($x + $bw - 1), ($y + $bh - 1));
-					} else {
-						imagefilledrectangle($png, $x, $y, ($x + $bw - 1), ($y + $bh - 1), $fgcol);
-					}
+					imagefilledrectangle($png, $x, $y, ($x + $bw - 1), ($y + $bh - 1), $fgcol);
 				}
 				$x += $bw;
 			}
@@ -302,7 +298,7 @@ class BarcodeFactory
 			$barcodeData = file_get_contents($savePath);			
 		}
 
-		imagedestroy($png);
+		unset($png);
 
 		return $barcodeData;
 	}

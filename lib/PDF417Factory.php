@@ -257,9 +257,9 @@ class PDF417Factory
 		$blank = imagecreate($this->size, $this->size);
 		imagecolorallocate($blank, 255, 255, 255);
 		imagecopyresampled($frame, $blank, 0, 0, 0, 0, imagesx($blank), imagesy($blank), imagesx($blank), imagesy($blank));
-		imagedestroy($blank);
+		unset($blank);
 		imagecopyresampled($frame, $png, $scale->posX, $scale->posY, 0, 0, imagesx($png), imagesy($png), imagesx($png), imagesy($png));
-		imagedestroy($png);
+		unset($png);
 
 		if ($this->file === null) {
 			ob_start();
@@ -283,7 +283,7 @@ class PDF417Factory
 			$pdf417Data = file_get_contents($savePath);
 		}
 
-		imagedestroy($frame);
+		unset($frame);
 		
 		return $pdf417Data;
 	}
